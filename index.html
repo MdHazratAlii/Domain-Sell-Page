@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="config.js"></script>
+    <title id="page-title"></title>
+    <meta id="page-description" name="description" content="" />
+    <meta property="og:title" id="og-title" content="" />
+    <meta property="og:description" id="og-description" content="" />
+    <meta property="og:image" id="og-image" content="" />
+    <link rel="icon" id="favicon" type="image/svg+xml" href="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <span class="badge">
+          <span class="badge-dot"></span>
+          <span id="badge-text">Premium domain available</span>
+        </span>
+        <h1 class="headline">
+          <span class="headline-domain" id="domain-name">yourdomain.com</span>
+          <span class="headline-tail" id="headline-tail">is for sale.</span>
+        </h1>
+        <p class="lede" id="description-text">
+          A short, memorable domain that can define your brand. Submit your best
+          offer and we'll reply within 24 hours.
+        </p>
+        <ul class="features" id="features-list">
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Secure, private negotiation</span>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Response within 24 hours</span>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Safe transfer via escrow</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card-wrap" id="offer">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="card-title">
+              <h2 id="form-title">Make an offer</h2>
+              <p id="form-subtitle">We'll reply within 24 hours</p>
+            </div>
+          </div>
+
+          <form id="offer-form" novalidate>
+            <div class="row two">
+              <div class="field">
+                <label for="name">Your name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" required placeholder="Jane Doe" />
+                <p class="error" data-error-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" />
+                <p class="error" data-error-for="email"></p>
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="contact">Other contact <span class="req">*</span></label>
+                <input id="contact" name="contact" type="text" required placeholder="Phone, WhatsApp…" />
+                <p class="error" data-error-for="contact"></p>
+              </div>
+              <div class="field">
+                <label for="offerPrice">Offer (USD) <span class="req">*</span></label>
+                <input id="offerPrice" name="offerPrice" type="number" inputmode="numeric" min="10" max="10000000" required placeholder="1000" />
+                <p class="error" data-error-for="offerPrice"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="note">Note</label>
+              <textarea id="note" name="note" rows="2" placeholder="Anything you'd like us to know…"></textarea>
+              <p class="error" data-error-for="note"></p>
+            </div>
+
+            <!-- Honeypot -->
+            <div class="honeypot" aria-hidden="true">
+              <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div id="form-error" class="alert" role="alert" hidden>
+              <span id="form-error-msg"></span>
+              <button type="button" id="form-error-retry">Retry</button>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-submit">Submit offer</button>
+          </form>
+
+          <div id="success" class="success" hidden>
+            <div class="success-icon">
+              <span class="ping"></span>
+              <span class="dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <h3 id="success-title">Offer received!</h3>
+            <p id="success-msg">Thanks. We've emailed a confirmation and will reply within 24 hours.</p>
+            <dl id="summary" class="summary"></dl>
+          </div>
+
+          <p class="shield-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="shield-text">Protected by Cloudflare</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
